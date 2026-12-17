@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c784a1o3c8pkn"]
+
+[ext_resource type="Texture2D" uid="uid://c7gn3k0ubhdx6" path="res://Content/Assets/Sprites/Ores/Gold_ore.png" id="1_w53gh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asm3k"]
+atlas = ExtResource("1_w53gh")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px1bw"]
+atlas = ExtResource("1_w53gh")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja6vw"]
+atlas = ExtResource("1_w53gh")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18vdy"]
+atlas = ExtResource("1_w53gh")
+region = Rect2(96, 0, 32, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asm3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px1bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja6vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18vdy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

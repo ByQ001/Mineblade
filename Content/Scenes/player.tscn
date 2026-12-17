@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://cxmcx1w6bcxib"]
+
+[ext_resource type="Script" uid="uid://brqru54ki174v" path="res://Content/Scripts/player.gd" id="1_binhg"]
+[ext_resource type="Script" uid="uid://c1xpqx07a1kmj" path="res://Content/Scripts/camer.gd" id="2_hufaq"]
+[ext_resource type="Texture2D" uid="uid://blpemkcfrf5fp" path="res://Content/Assets/Sprites/player.png" id="2_s08q3"]
+[ext_resource type="Texture2D" uid="uid://cyladl182nwyt" path="res://Content/Assets/Sprites/Sprite-0001.png" id="3_s08q3"]
+[ext_resource type="Script" uid="uid://djgj21seloxkf" path="res://Content/Scripts/sword_sprite.gd" id="5_4rr8w"]
+[ext_resource type="Script" uid="uid://b8pvebdagcutw" path="res://Content/Scripts/swoosh.gd" id="5_s08q3"]
+[ext_resource type="Texture2D" uid="uid://b1rff1uwmomnr" path="res://Content/Assets/Sprites/Health.png" id="6_4rr8w"]
+
+[sub_resource type="GDScript" id="GDScript_s08q3"]
+script/source = "extends Node2D
+
+var Damage = 2
+var Speed = 0.8
+var level = 0
+
+func _on_hurt_box_body_entered(body: Node2D) -> void:
+	print(\"body entered\")
+	if $Sword_sprite.swing_stage == 0:
+		print(\"Damage is ready with the swing\")
+		if body.has_method(\"Take_Damage\"):
+			body.Take_Damage(Damage)
+			print(\"trying to Damage\")
+"
+
+[sub_resource type="Curve" id="Curve_s08q3"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.89860135, 4), 6.9666624, 6.9666624, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_s08q3"]
+offsets = PackedFloat32Array(0, 0.83760685)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 0, 1)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4rr8w"]
+radius = 1.9999962
+height = 18.000008
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rs1r3"]
+size = Vector2(14, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rr8w"]
+atlas = ExtResource("6_4rr8w")
+region = Rect2(0, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hufaq"]
+atlas = ExtResource("6_4rr8w")
+region = Rect2(52, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhgu7"]
+atlas = ExtResource("6_4rr8w")
+region = Rect2(104, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m8as"]
+atlas = ExtResource("6_4rr8w")
+region = Rect2(156, 0, 52, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7x0ad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rr8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hufaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhgu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m8as")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=806974044]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(0, -14)
+collision_layer = 2
+collision_mask = 89
+script = ExtResource("1_binhg")
+
+[node name="Camer" type="Camera2D" parent="." unique_id=1444688879]
+zoom = Vector2(1.2, 1.2)
+position_smoothing_enabled = true
+script = ExtResource("2_hufaq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1966247264]
+self_modulate = Color(1, 1, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_s08q3")
+
+[node name="Sword" type="Node2D" parent="." unique_id=868239235]
+script = SubResource("GDScript_s08q3")
+
+[node name="Sword_sprite" type="Sprite2D" parent="Sword" unique_id=1048445307]
+position = Vector2(-7.6293945e-06, -7.6293945e-06)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s08q3")
+offset = Vector2(20, 0)
+script = ExtResource("5_4rr8w")
+
+[node name="Swoosh" type="Line2D" parent="Sword/Sword_sprite" unique_id=1255524410]
+position = Vector2(20.5, 1)
+points = PackedVector2Array(85, 47)
+width = 5.0
+width_curve = SubResource("Curve_s08q3")
+default_color = Color(1, 0.84705883, 0, 1)
+gradient = SubResource("Gradient_s08q3")
+script = ExtResource("5_s08q3")
+Width = 2
+Lenght = 8
+
+[node name="Swoosh2" type="Line2D" parent="Sword/Sword_sprite" unique_id=1422363833]
+position = Vector2(28, 1)
+points = PackedVector2Array(85, 47)
+width = 8.0
+width_curve = SubResource("Curve_s08q3")
+default_color = Color(1, 1, 0, 1)
+gradient = SubResource("Gradient_s08q3")
+script = ExtResource("5_s08q3")
+Width = 3
+Lenght = 12
+
+[node name="HurtBox" type="Area2D" parent="Sword/Sword_sprite" unique_id=1761357388]
+position = Vector2(7.6293945e-06, 7.6293945e-06)
+collision_layer = 4
+collision_mask = 56
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/Sword_sprite/HurtBox" unique_id=1212104829]
+position = Vector2(24, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4rr8w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2003694112]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_rs1r3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917733464]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1929489581]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Healtch" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=987811922]
+texture_filter = 1
+position = Vector2(60, 24)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_7x0ad")
+frame = 3
+
+[connection signal="body_entered" from="Sword/Sword_sprite/HurtBox" to="Sword" method="_on_hurt_box_body_entered"]

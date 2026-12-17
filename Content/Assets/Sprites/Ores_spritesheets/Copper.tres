@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://chr35l0ymu2wf"]
+
+[ext_resource type="Texture2D" uid="uid://duyxrfqmg00ug" path="res://Content/Assets/Sprites/Ores/Copper_ore.png" id="1_1w0jd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w0jd"]
+atlas = ExtResource("1_1w0jd")
+region = Rect2(0, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mv1ym"]
+atlas = ExtResource("1_1w0jd")
+region = Rect2(32, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e72ox"]
+atlas = ExtResource("1_1w0jd")
+region = Rect2(64, 0, 32, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhqeb"]
+atlas = ExtResource("1_1w0jd")
+region = Rect2(96, 0, 32, 54)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1w0jd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mv1ym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e72ox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhqeb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

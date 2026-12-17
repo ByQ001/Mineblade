@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Ore_resource" format=3 uid="uid://3afxx0fa30vn"]
+
+[ext_resource type="SpriteFrames" uid="uid://c784a1o3c8pkn" path="res://Content/Assets/Sprites/Ores_spritesheets/Gold.tres" id="1_jd8p5"]
+[ext_resource type="Texture2D" uid="uid://23nvi260m2v8" path="res://Content/Assets/Sprites/Ores/Gold_ore_stump.png" id="2_r6nri"]
+[ext_resource type="Script" uid="uid://flvrygphavb8" path="res://Content/Scripts/Ore_resource.gd" id="3_olsjd"]
+
+[resource]
+script = ExtResource("3_olsjd")
+Type = "Gold"
+Health = 10
+Max_health = 10
+Stump_texture = ExtResource("2_r6nri")
+Ore_Textures = ExtResource("1_jd8p5")
+X_size = 30
+Y_size = 8
+metadata/_custom_type_script = "uid://flvrygphavb8"

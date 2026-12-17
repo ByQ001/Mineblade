@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Ore_resource" format=3 uid="uid://dgcgfcet2mcnj"]
+
+[ext_resource type="SpriteFrames" uid="uid://chr35l0ymu2wf" path="res://Content/Assets/Sprites/Ores_spritesheets/Copper.tres" id="1_0tfb7"]
+[ext_resource type="Texture2D" uid="uid://bmleju3t85grd" path="res://Content/Assets/Sprites/Spark.png" id="1_ypuvi"]
+[ext_resource type="Script" uid="uid://flvrygphavb8" path="res://Content/Scripts/Ore_resource.gd" id="3_w5krr"]
+
+[resource]
+script = ExtResource("3_w5krr")
+Type = "Copper"
+Health = 20
+Max_health = 20
+Ore_Textures = ExtResource("1_0tfb7")
+Ore_texture_offset = -18
+Ambient_paticles_enable = true
+Ambient_particles = ExtResource("1_ypuvi")
+Ambient_particle_frames = 32
+X_size = 26
+Y_size = 8
+Shape_rotation = 105
+metadata/_custom_type_script = "uid://flvrygphavb8"

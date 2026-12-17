@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bw3dw2kr5o4t4"]
+
+[ext_resource type="Script" uid="uid://da0644lomqlam" path="res://fake_walls.gd" id="1_w358m"]
+[ext_resource type="Script" uid="uid://q0h2q4ws8pqu" path="res://Content/Scripts/fake_wall_hitbox.gd" id="2_2d271"]
+
+[node name="Fake_walls" type="Node2D" unique_id=1169690727]
+z_index = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_w358m")
+
+[node name="Wall_texture" type="Sprite2D" parent="." unique_id=136522042]
+
+[node name="Fake_wall_hitbox" type="StaticBody2D" parent="." unique_id=1070526643]
+collision_layer = 33
+collision_mask = 7
+script = ExtResource("2_2d271")
+
+[node name="wall1" type="CollisionPolygon2D" parent="Fake_wall_hitbox" unique_id=287786796]
+
+[node name="wall2" type="CollisionPolygon2D" parent="Fake_wall_hitbox" unique_id=443388650]

@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://cyjqrwpumr8h8"]
+
+[node name="Enemy_template" type="CharacterBody2D" unique_id=1326797461]

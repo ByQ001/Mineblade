@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bv4vqm5tnahs1"]
+
+[ext_resource type="Script" uid="uid://dxh18waxuds23" path="res://Content/Scripts/ore_template.gd" id="1_khxwf"]
+[ext_resource type="Resource" uid="uid://dgcgfcet2mcnj" path="res://Content/Resources/Ores/Copper_ore.tres" id="2_8r5vh"]
+[ext_resource type="SpriteFrames" uid="uid://chr35l0ymu2wf" path="res://Content/Assets/Sprites/Ores_spritesheets/Copper.tres" id="3_gc5ks"]
+[ext_resource type="Texture2D" uid="uid://bmleju3t85grd" path="res://Content/Assets/Sprites/Spark.png" id="3_vp67v"]
+[ext_resource type="Script" uid="uid://sdgotlrofqnn" path="res://Content/Scripts/ore_hit_box.gd" id="4_vp67v"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vp67v"]
+particles_animation = true
+particles_anim_h_frames = 32
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hgp7d"]
+radius = 5.5
+height = 17.999996
+
+[node name="Ore_template" type="Node2D" unique_id=1473948984]
+y_sort_enabled = true
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_khxwf")
+ore_data = ExtResource("2_8r5vh")
+
+[node name="Ore_texture" type="AnimatedSprite2D" parent="." unique_id=658657201]
+y_sort_enabled = true
+sprite_frames = ExtResource("3_gc5ks")
+offset = Vector2(0, -23)
+
+[node name="Stump" type="Sprite2D" parent="Ore_texture" unique_id=570024231]
+y_sort_enabled = true
+
+[node name="Ambient_particles" type="CPUParticles2D" parent="." unique_id=58561437]
+z_index = 1
+material = SubResource("CanvasItemMaterial_vp67v")
+position = Vector2(0, -24)
+emitting = false
+amount = 1
+texture = ExtResource("3_vp67v")
+one_shot = true
+randomness = 0.2
+emission_shape = 3
+emission_rect_extents = Vector2(20, 25)
+gravity = Vector2(0, 0)
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 1.9
+scale_amount_max = 2.1
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Ambient_particle_timer" type="Timer" parent="." unique_id=1237814963]
+
+[node name="Breaking_particles" type="CPUParticles2D" parent="." unique_id=1087849509]
+emitting = false
+one_shot = true
+
+[node name="Hit_particles" type="CPUParticles2D" parent="." unique_id=1752902339]
+emitting = false
+one_shot = true
+
+[node name="Breaking_sound" type="AudioStreamPlayer2D" parent="." unique_id=1295048122]
+
+[node name="Hit_sonud" type="AudioStreamPlayer2D" parent="." unique_id=1827744893]
+
+[node name="Ore_hit_box" type="StaticBody2D" parent="." unique_id=791223892]
+collision_layer = 33
+collision_mask = 4
+script = ExtResource("4_vp67v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ore_hit_box" unique_id=233015594]
+rotation = 1.7653278
+shape = SubResource("CapsuleShape2D_hgp7d")
+
+[connection signal="timeout" from="Ambient_particle_timer" to="." method="_on_ambient_particle_timer_timeout"]
