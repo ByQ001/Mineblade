@@ -1,4 +1,3 @@
-res://Content/Scenes/player.tscn
+res://Content/Scenes/fake_walls.tscn
 res://Content/Assets/Sprites/Ores_spritesheets/Copper.tres
 res://Content/Assets/Sprites/Ores_spritesheets/Gold.tres
-res://Content/Scripts/player.gd
