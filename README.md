@@ -1,2 +1,2 @@
 # Mineblade
-the files of 'Stone Sword'
+the files of 'Mineblade'
